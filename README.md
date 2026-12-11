@@ -1,5 +1,55 @@
 # GD656MotionHUD
 
+A Minecraft 1.20.1 Forge client-side mod that makes the HUD shift slightly as you look around, adding a Battlefield-style sense of motion and immersion.
+
+## Features
+
+- Turning the view shifts the whole HUD a little; when you stop turning, it eases back to center with damping.
+- Damping is computed from frame time, so the feel stays the same across frame rates, and offsets are snapped to GUI pixels to avoid jitter.
+- Offset strength, return speed and sensitivity are all configurable, and can be tweaked in-game via commands.
+
+## Requirements
+
+- Minecraft 1.20.1
+- Forge 47.x
+- Client-side only; no server installation needed
+
+## Configuration
+
+| Option | Default | Range | Description |
+| --- | --- | --- | --- |
+| maxOffset | 25.0 | 0 ~ 50 | Maximum HUD offset (pixels) |
+| damping | 0.25 | 0.1 ~ 1.0 | Damping factor; smaller means faster return |
+| sensitivity | 0.1 | 0.01 ~ 1.0 | Sensitivity; larger means a bigger offset |
+
+The config file is located at `.minecraft/config/gd656motionhud-client.toml`.
+
+## Commands
+
+```
+/gd656motionhud config list
+/gd656motionhud config edit <maxOffset|damping|sensitivity> <value>
+/gd656motionhud config reset
+```
+
+## Building
+
+Requires JDK 17:
+
+```
+./gradlew build
+```
+
+The output jar is placed in `build/libs/`.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+# GD656MotionHUD
+
 Minecraft 1.20.1 / Forge 客户端模组：让 HUD 跟随视角轻微移动，营造战地风格的动态沉浸感。
 
 ## 功能
